@@ -33,6 +33,19 @@
         from
             users
     </select>
+
+    <select id="findUserByUsername" resultType="User">
+        select
+            user_id,
+            username,
+            password,
+            name,
+            email
+        from
+            users
+        where
+            username = #{username}
+    </select>
 </mapper>
 
 

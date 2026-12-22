@@ -5,6 +5,8 @@ import com.korai.study05.domain.users.dto.CreateUserReq;
 import com.korai.study05.domain.users.dto.UserResp;
 import com.korai.study05.domain.users.entity.User;
 import com.korai.study05.domain.users.mapper.UserMapper;
+import com.korai.study05.global.exception.BusinessException;
+import com.korai.study05.global.exception.ErrorCode;
 import com.korai.study05.global.response.PageResponse;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +22,11 @@ public class UserService {
     private final UserMapper userMapper;
 
     public Map<String, Integer> register(CreateUserReq createUserReq) {
+        User foundUser = userMapper.findUserByUsername(createUserReq.getUsername());
+        if (foundUser != null) {
+            throw new BusinessException(ErrorCode.USERNAME_DUPLICATE);
+        }
+
         User user = createUserReq.toUser();
         System.out.println("전: " + user.getUserId());
         userMapper.insert(user);

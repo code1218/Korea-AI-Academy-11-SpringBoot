@@ -19,8 +19,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<List<Map<String, String>>>> handleValid(MethodArgumentNotValidException e) {
 
-        BeanPropertyBindingResult bindingResult = (BeanPropertyBindingResult) e.getBindingResult();
-        List<FieldError> fieldErrors = bindingResult.getFieldErrors();
+        BeanPropertyBindingResult beanPropertyBindingResult = (BeanPropertyBindingResult) e.getBindingResult();
+        List<FieldError> fieldErrors = beanPropertyBindingResult.getFieldErrors();
+
         List<Map<String, String>> fieldErrorList = new ArrayList<>();
 
         for (int i = 0; i < fieldErrors.size(); i++) {
