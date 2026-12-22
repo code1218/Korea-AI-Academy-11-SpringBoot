@@ -3,6 +3,7 @@ package com.korai.study05.domain.users.controller;
 import com.korai.study05.domain.users.dto.CreateUserReq;
 import com.korai.study05.domain.users.service.UserService;
 import com.korai.study05.global.response.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody CreateUserReq createUserReq) {
+    public ResponseEntity<?> create(@Valid @RequestBody CreateUserReq createUserReq) {
         System.out.println(createUserReq);
         return ResponseEntity.ok(ApiResponse.ok(userService.register(createUserReq)));
 //        return ResponseEntity.ok().body(ApiResponse.ok(userService.register(createUserReq)));

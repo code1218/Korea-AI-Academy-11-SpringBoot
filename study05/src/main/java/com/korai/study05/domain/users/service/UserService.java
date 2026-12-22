@@ -1,11 +1,14 @@
 package com.korai.study05.domain.users.service;
 
+import com.korai.study05.domain.posts.service.PostService;
 import com.korai.study05.domain.users.dto.CreateUserReq;
 import com.korai.study05.domain.users.dto.UserResp;
 import com.korai.study05.domain.users.entity.User;
 import com.korai.study05.domain.users.mapper.UserMapper;
 import com.korai.study05.global.response.PageResponse;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
