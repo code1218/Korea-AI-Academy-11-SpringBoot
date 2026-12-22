@@ -29,7 +29,8 @@ public class UserService {
 
         List<User> foundUsers = userMapper.findUsers(offset, size);
         int totalElements = userMapper.countUsers();
-        List<UserResp> content = foundUsers.stream().map(User::toUserResp).toList();
+//        List<UserResp> content = foundUsers.stream().map(User::toUserResp).toList();
+        List<UserResp> content = foundUsers.stream().map(user -> user.toUserResp()).toList();
 
         return new PageResponse<>(content, page, size, totalElements);
     }
