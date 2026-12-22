@@ -12,10 +12,10 @@ public class ApiResponse<T> {
     private boolean success;
     private String code;
     private String message;
-    private T a;
+    private T data;
 
-    public static <T> ApiResponse<T> ok(T b) {
-        return new ApiResponse<>(true, "SUCCESS", "요청 성공", b);
+    public static <T> ApiResponse<T> ok(T data) {
+        return new ApiResponse<>(true, "SUCCESS", "요청 성공", data);
     }
 
     public static <T> ApiResponse<T> ok() {
