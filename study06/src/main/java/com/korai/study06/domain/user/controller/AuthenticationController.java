@@ -1,0 +1,38 @@
+package com.korai.study06.domain.user.controller;
+
+import com.korai.study06.domain.user.dto.SignupRequest;
+import com.korai.study06.global.response.ApiResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+public class AuthenticationController {
+
+
+    @PostMapping("/signup")
+    public ResponseEntity<ApiResponse<?>> signup(@Valid @RequestBody SignupRequest signupRequest) {
+        System.out.println(signupRequest);
+        return ResponseEntity.ok(ApiResponse.ok());
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
