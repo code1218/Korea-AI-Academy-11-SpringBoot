@@ -1,8 +1,11 @@
 package com.korai.study06.domain.user.dto;
 
+import com.korai.study06.domain.user.entity.User;
+import com.korai.study06.domain.user.entity.UserCredentials;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Data
 public class SignupRequest {
@@ -23,4 +26,37 @@ public class SignupRequest {
             regexp = "^[가-힣A-Za-z0-9]{2,10}$",
             message = "닉네임은 한글, 영문, 숫자만 사용해 2~10자로 입력해 주세요.")
     private String nickname;
+
+    public User toUser() {
+        return User.builder()
+                .email(email)
+                .nickname(nickname)
+                .build();
+    }
+
+    public UserCredentials toUserCredentials(int userId, PasswordEncoder passwordEncoder) {
+        return UserCredentials.builder()
+                .userId(userId)
+                .passwordHash(passwordEncoder.encode(password))
+                .build();
+    }
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
