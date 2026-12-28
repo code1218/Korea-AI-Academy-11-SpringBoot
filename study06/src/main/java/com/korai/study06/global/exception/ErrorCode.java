@@ -10,7 +10,8 @@ public enum ErrorCode {
     NICKNAME_DUPLICATE(HttpStatus.BAD_REQUEST, "이미 존재하는 닉네임입니다."),
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "사용자를 찾을 수 없습니다."),
     POST_NOT_FOUND(HttpStatus.NOT_FOUND, "게시글을 찾을 수 없습니다."),
-    FIELD_VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "데이터 형식이 일치하지 않습니다.");
+    FIELD_VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "데이터 형식이 일치하지 않습니다."),
+    FIELD_MAIL_SEND(HttpStatus.INTERNAL_SERVER_ERROR, "메일 전송 실패.");
 
     private final HttpStatus status;
     private final String message;
