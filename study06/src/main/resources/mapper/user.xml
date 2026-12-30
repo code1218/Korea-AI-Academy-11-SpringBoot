@@ -38,6 +38,14 @@
         insert into users(email, nickname) values(#{email}, #{nickname})
     </insert>
 
+    <update id="updateEmailVerified">
+        update users
+        set
+            email_verified = true
+        where
+            user_id = #{userId}
+    </update>
+
     <select id="findUserByNickname" resultMap="UserResultMap">
         select
             u.user_id,

@@ -12,7 +12,10 @@ public enum ErrorCode {
     POST_NOT_FOUND(HttpStatus.NOT_FOUND, "게시글을 찾을 수 없습니다."),
     FIELD_VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "데이터 형식이 일치하지 않습니다."),
     FIELD_MAIL_SEND(HttpStatus.INTERNAL_SERVER_ERROR, "메일 전송 실패."),
-    UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "잘못된 사용자 정보입니다.");
+    UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "잘못된 사용자 정보입니다."),
+    UNAUTHENTICATED_EMAIL(HttpStatus.UNAUTHORIZED, "이메일 인증이 완료되지 않았습니다."),
+    JWT_ERROR(HttpStatus.FORBIDDEN, "유효하지 않은 토큰정보입니다.");
+
 
     private final HttpStatus status;
     private final String message;

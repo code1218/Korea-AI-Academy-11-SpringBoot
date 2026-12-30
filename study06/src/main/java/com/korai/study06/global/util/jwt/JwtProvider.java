@@ -1,5 +1,7 @@
 package com.korai.study06.global.util.jwt;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -32,6 +34,10 @@ public class JwtProvider {
         return createToken(userId, "refresh", null, jwtProperties.getRefreshExpiration());
     }
 
+    public String createEmailVerifiedToken(int userId) {
+        return createToken(userId, "email_verified", null, jwtProperties.getEmailVerifiedExpiration());
+    }
+
     public String createToken(int userId, String type, String role, Duration ttl) {
         Instant now = Instant.now();
         return Jwts.builder()
@@ -45,7 +51,15 @@ public class JwtProvider {
                 .compact();
     }
 
-
+    public Claims parse(String token, String expectedType) {
+        JwtParser jwtParser = Jwts.parser()
+                .verifyWith(key)
+                .require("type", expectedType)
+                .build();
+        return jwtParser
+                .parseSignedClaims(token)
+                .getPayload();
+    }
 
 
 }

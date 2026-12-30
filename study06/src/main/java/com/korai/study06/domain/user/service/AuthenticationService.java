@@ -1,5 +1,6 @@
 package com.korai.study06.domain.user.service;
 
+import com.korai.study06.domain.mail.service.MailService;
 import com.korai.study06.domain.user.dto.SignupRequest;
 import com.korai.study06.domain.user.dto.TokenPair;
 import com.korai.study06.domain.user.entity.RefreshToken;
@@ -14,6 +15,8 @@ import com.korai.study06.global.exception.BusinessException;
 import com.korai.study06.global.exception.ErrorCode;
 import com.korai.study06.global.util.jwt.JwtProperties;
 import com.korai.study06.global.util.jwt.JwtProvider;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -34,6 +37,18 @@ public class AuthenticationService {
     private final RefreshTokenMapper refreshTokenMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
+    private final MailService mailService;
+
+    public void emailVerified(String token) {
+        try {
+            Claims claims = jwtProvider.parse(token, "email_verified");
+            int userId = Integer.parseInt(claims.getSubject());
+            userMapper.updateEmailVerified(userId);
+
+        } catch (JwtException e) {
+            throw new BusinessException(ErrorCode.JWT_ERROR);
+        }
+    }
 
     @Transactional(rollbackFor = Exception.class)
     public void signup(SignupRequest signupRequest) {
@@ -41,6 +56,7 @@ public class AuthenticationService {
         if (foundUser != null) {
             throw new BusinessException(ErrorCode.NICKNAME_DUPLICATE);
         }
+
         User newUser = signupRequest.toUser();
         userMapper.insert(newUser);
         UserCredentials userCredentials = signupRequest.toUserCredentials(newUser.getUserId(), passwordEncoder);
@@ -50,6 +66,8 @@ public class AuthenticationService {
                 .roleId(2)
                 .build();
         userRolesMapper.insert(userRoles);
+
+        mailService.sendSignupEmailVerified(newUser.getEmail(), newUser.getUserId());
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -61,6 +79,10 @@ public class AuthenticationService {
         // 로그인 시도한 비밀번호 = 1q2w3e4r!, DB에 저장된 비밀번호 = sdfihw098idhf328rhf2i3hf23hf8932fu
         if (!passwordEncoder.matches(password, foundUser.getUserCredentials().getPasswordHash())) {
             throw new BusinessException(ErrorCode.UNAUTHENTICATED);
+        }
+
+        if (!foundUser.isEmailVerified()) {
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED_EMAIL);
         }
 
         return issueTokens(foundUser);

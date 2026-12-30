@@ -16,7 +16,7 @@ import java.util.List;
 public class User {
     private int userId;
     private String email;
-    private String emailVerified;
+    private boolean emailVerified;
     private String nickname;
     private String status;  // ACTIVE(정상), SUSPENDED(정지), WITHDRAWN(탈퇴)
     private LocalDateTime createdAt;
